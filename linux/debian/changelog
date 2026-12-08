@@ -1,3 +1,12 @@
+olaireky (0.1.1) trixie; urgency=medium
+
+  * whitegate への依存を (>= 0.3.0~) にする（Debian 12 の 0.3.0~deb12u1 も
+    満たす）。
+  * GitHub Actions で Debian 13 の amd64・i386・arm64 と Debian 12 の i386
+    向けに作る。
+
+ -- wainohito <340108597+wainohito@users.noreply.github.com>  Tue, 08 Dec 2026 17:00:00 +0900
+
 olaireky (0.1.0) trixie; urgency=medium
 
   * 最初の版（Linux）：ZacOS 9 などの Qt のデスクトップ用の画面。記録は

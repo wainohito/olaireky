@@ -1,3 +1,12 @@
+olaireky-gnustep (0.1.1) unstable; urgency=medium
+
+  * whitegate への依存を (>= 0.3.0~) にする。
+  * Maintainer を GitHub の noreply のアドレスにする。
+  * GitHub Actions で、NEXTSPACE-J の Debian 13 の amd64・arm64 と
+    Debian 12 の i386 向けに作る。
+
+ -- wainohito <340108597+wainohito@users.noreply.github.com>  Tue, 08 Dec 2026 17:00:00 +0900
+
 olaireky-gnustep (0.1.0) unstable; urgency=medium
 
   * First version: Olaireky.app for NEXTSPACE and GNUstep, reading the

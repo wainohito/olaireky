@@ -89,17 +89,19 @@ NextSpace-J（GNUstep）版は、同じ画面を NeXT の見た目で表示し�
 macOS のインストーラーは whitegated も一緒に入れます（通信は止めません）。Debian・NextSpace-J では、
 WhiteGate を「記録だけ」のモードにしておけば、通信を止めずに Olaireky だけを使えます。
 
-[リリース](https://github.com/wainohito/olaireky/releases/latest)からダウンロードできます。
+Olaireky は[リリース](https://github.com/wainohito/olaireky/releases/latest)から、
+Linux で必要な WhiteGate は [WhiteGate のリリース](https://github.com/wainohito/whitegate/releases/latest)からダウンロードできます。
 
-| OS | ファイル |
-|---|---|
-| macOS 14 以降 | `Olaireky-版.pkg`（whitegated も入っています） |
-| ZacOS 9・Debian 13（64 ビット） | `olaireky_版_amd64.deb` と `whitegate_0.3.0_amd64.deb` |
-| NextSpace-J（64 ビット） | `olaireky-gnustep_版_amd64.deb` と `whitegate_0.3.0_amd64.deb` |
+| OS | Olaireky | WhiteGate |
+|---|---|---|
+| macOS 14 以降 | `Olaireky-版.pkg` | 要りません（.pkg に whitegated が入っています） |
+| ZacOS 9・Debian 13 | `olaireky_版_amd64.deb`（i386・arm64 もあります） | `whitegate_0.3.0_amd64.deb` など |
+| Debian 12（i386） | `olaireky_版.deb12u1_i386.deb` | `whitegate_0.3.0.deb12u1_i386.deb` |
+| NextSpace-J | `olaireky-gnustep_版_amd64.deb`（arm64、Debian 12 の i386 もあります） | `whitegate_0.3.0_amd64.deb` など |
 
 ```sh
-# ZacOS 9・Debian 13
-sudo apt install ./whitegate_0.3.0_amd64.deb ./olaireky_0.1.0_amd64.deb
+# ZacOS 9・Debian 13（64 ビット）
+sudo apt install ./whitegate_0.3.0_amd64.deb ./olaireky_0.1.1_amd64.deb
 ```
 
 Mac の .pkg は Apple の開発者の署名がないので、最初は「開けません」と出ます。

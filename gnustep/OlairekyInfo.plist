@@ -1,8 +1,8 @@
 {
   ApplicationName = "Olaireky";
   ApplicationDescription = "Which app sent and received how much, and with whom";
-  ApplicationRelease = "0.1.0";
-  FullVersionID = "0.1.0";
+  ApplicationRelease = "0.1.1";
+  FullVersionID = "0.1.1";
   Copyright = "Copyright (c) 2026 wainohito";
   Authors = ("wainohito");
   NSIcon = "Olaireky.png";

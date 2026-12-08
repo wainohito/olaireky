@@ -4,7 +4,7 @@
 include $(GNUSTEP_MAKEFILES)/common.make
 
 APP_NAME = Olaireky
-VERSION = 0.1.0
+VERSION = 0.1.1
 Olaireky_OBJC_FILES = main.m Controller.m Service.m Cells.m Words.m
 Olaireky_RESOURCE_FILES = Olaireky.png
 Olaireky_MAIN_MODEL_FILE =
