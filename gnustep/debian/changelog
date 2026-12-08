@@ -1,0 +1,6 @@
+olaireky-gnustep (0.1.0) unstable; urgency=medium
+
+  * First version: Olaireky.app for NEXTSPACE and GNUstep, reading the
+    record whitegated (WhiteGate 0.3.0 or later) keeps.
+
+ -- wainohito <wainohito@gmail.com>  Tue, 08 Dec 2026 16:00:00 +0900

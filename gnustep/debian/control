@@ -1,0 +1,20 @@
+Source: olaireky-gnustep
+Section: net
+Priority: optional
+Maintainer: wainohito <wainohito@gmail.com>
+Build-Depends: debhelper-compat (= 13), clang, pkgconf, libglib2.0-dev,
+ nextspace-j-core | gnustep-make,
+ nextspace-j-core | libgnustep-gui-dev
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: olaireky-gnustep
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, ${gnustep:Depends}, whitegate (>= 0.3.0)
+Description: which app sent and received how much, and with whom - GNUstep app
+ Olaireky.app for NEXTSPACE / NextSpace-J and other GNUstep desktops shows,
+ over the last hour, day, week or month, how much each program received and
+ sent, and with which other ends (or, by other end, which programs).
+ .
+ The record is kept by whitegated, WhiteGate's service; Olaireky only reads
+ it over D-Bus while its window is open.
