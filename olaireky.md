@@ -177,6 +177,7 @@ macOSでは、WhiteGate Lite(同じ whitegated を使う)と見た目・言葉�
 1. 共通スキーマを決め、最初に作るOSの表示部をダミーデータで作って画面を固める
    - macOS(2026-12-08): ダミーデータではなく whitegated の実データで、`macos/` に Olaireky.app を作った。§6.2 のレイアウト(期間、アプリ別・通信先別、共通スケールのバー、スパークライン、主な内訳、行の展開、その他)を実装済み
 2. そのOSの収集部をつなぐ
+   - macOS(2026-12-08): インストーラー(`make pkg`)。whitegated 0.3.0 を同梱し、古いときだけ入れる。取り除きは `uninstall --app olaireky`(§3.1 のとおり、両方のアプリが無くなったときだけ whitegated を消す)。実機で、入れる・Olaireky だけ取り除く・入れ直す、を確かめた
 3. 残りのOS(macOS / Debian)の収集部と表示部を足す(画面は最初のOSに合わせる)
 4. RenkuOSで接続の記録を実装する(収集部と表示部)
 5. RenkuOSでバイト計上(スタック改造など)を足す
@@ -188,7 +189,7 @@ macOSでは、WhiteGate Lite(同じ whitegated を使う)と見た目・言葉�
 - DebianベースのZacOS 9で、追加パッケージなしにQt 6のアプリを動かせるか(ZacOS 9自体がQt 6製。Widgets、Sql、Wayland用プラグインが標準で入っているかを実機で確認する。QtSqlが無ければ、SQLiteは libsqlite3 を直接使う)
 - ~~macOSで量を取る方法~~ → NetworkStatistics。whitegated に記録を足す(§3.1、2026-12-08)
 - whitegated の API に足すメソッドの形と、traffic.sqlite のスキーマ(§5 の共通スキーマとのそろえ方)
-- WhiteGate Lite の .pkg の分割と、uninstall.sh の直し(両方のアプリが無くなったときだけ whitegated を消す)
+- ~~WhiteGate Lite の .pkg の分割と、uninstall.sh の直し~~ → whitegate 0.3.0 で済み(2026-12-08)
 - WhiteGate Lite と Olaireky の両方が同じ whitegated を使う間の、版の上げ方(APIの互換性)
 - Debianで eBPF に切り替える時期と、root権限の扱い(常駐サービスにするか、sudoで実行するか)
 - 各OSの取得APIの実機確認(macOSのlibproc、Debianのsock\_diagなど)

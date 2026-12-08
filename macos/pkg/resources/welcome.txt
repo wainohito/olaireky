@@ -1,0 +1,27 @@
+Olaireky
+
+どのアプリが、どこと、どれだけ通信したかを記録して、グラフで見せます。
+
+入るもの:
+  /Applications/Olaireky.app                 画面（見るときだけ起動します）
+  /usr/local/libexec/whitegate/whitegated    記録をするサービス（Mac の起動時に動きます）
+  /usr/local/bin/whitegatectl                コマンド
+
+記録をするサービス（whitegated）は、WhiteGate Lite と共通です。同じか新しい版がすでに入っていれば、
+そちらをそのまま使います。whitegated は GPL-3.0 で、ソースは https://github.com/wainohito/whitegate にあります。
+
+記録はこの Mac の中にだけ置き、外には送りません。
+
+取り除くとき: sudo /usr/local/libexec/whitegate/uninstall --app olaireky
+（WhiteGate Lite も入っていれば、サービスは残します）
+
+----
+
+Olaireky records which app sends and receives how much, and to where, and shows it.
+
+The service that records (whitegated) is shared with WhiteGate Lite: if one as new or newer is there
+already, it is kept. whitegated is GPL-3.0; its source is at https://github.com/wainohito/whitegate.
+The record stays on this Mac.
+
+To take it away: sudo /usr/local/libexec/whitegate/uninstall --app olaireky
+(the service stays if WhiteGate Lite is there too).

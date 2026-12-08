@@ -5,10 +5,29 @@
 記録は WhiteGate Lite のサービス **whitegated** が行います（§3.1）。Olaireky.app は見るときだけ起動し、
 whitegated のソケット（`/var/run/whitegate.sock`）から `GetTraffic`・`GetTrafficSeries` で読みます。
 
-## 作る・動かす
+## 入れる
+
+`make pkg` で `.build/pkg/Olaireky-版.pkg` ができます（Intel と Apple シリコンの両方。ad-hoc 署名なので、
+最初は「システム設定 → プライバシーとセキュリティ → このまま開く」が要ります）。
+
+| 場所 | 何か |
+|---|---|
+| `/Applications/Olaireky.app` | 画面（見るときだけ起動） |
+| `/usr/local/libexec/whitegate/whitegated` | 記録をするサービス（root、Mac の起動時に動く） |
+| `/usr/local/bin/whitegatectl` | コマンド（`whitegatectl traffic 24h` など） |
+| `/Library/Application Support/WhiteGate/traffic.sqlite` | 記録（root だけが読める） |
+
+whitegated は WhiteGate Lite と共通です。インストーラーは、入っている whitegated が古いか、無いときだけ入れます
+（同じか新しい版ならそのまま使う）。whitegated のソースは WhiteGate のリポジトリ（`WHITEGATE` で場所を指定、
+既定は `../../whitegate/whitegate/macos`）から `make daemon-pkg` で作ります。
+
+取り除くとき：`sudo /usr/local/libexec/whitegate/uninstall --app olaireky`
+（WhiteGate Lite も入っていれば whitegated と記録は残します。`--keep-log` で記録を残す）
+
+## 作る・動かす（開発）
 
 ```sh
-# 1. 通信量を記録する whitegated（WhiteGate のブランチ macos-traffic）
+# 1. 通信量を記録する whitegated（WhiteGate 0.3.0 以降）
 cd ../../whitegate/whitegate/macos && make && sudo make install
 # 2. Olaireky.app
 cd - && make run
