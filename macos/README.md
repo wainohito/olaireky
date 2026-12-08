@@ -53,3 +53,7 @@ cd - && make run
 開いた台帳。左のページに受信（青）と送信（橙）のバーを大きい順に、右のページに推移の柱、綴じ目にしおり。
 WhiteGate Lite と同じ紺の角丸の地にのせている。`cd icon && swift make-icon.swift && iconutil -c icns Olaireky.iconset`
 で描き直す（線と塗りだけで描いているので、フォントは使っていない）。
+
+## ライセンス
+
+macOS 版（このディレクトリ）は GPL-3.0（[LICENSE](LICENSE)）。Olaireky のほかの部分（Linux・GNUstep 版）は MIT（[../LICENSE](../LICENSE)）。

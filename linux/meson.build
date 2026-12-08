@@ -1,5 +1,6 @@
 project('olaireky', 'cpp',
   version: '0.1.0',
+  license: 'MIT',
   default_options: ['cpp_std=c++17', 'warning_level=2', 'buildtype=debugoptimized'])
 
 add_project_arguments('-DOLAIREKY_VERSION="' + meson.project_version() + '"', language: 'cpp')

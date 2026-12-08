@@ -51,6 +51,7 @@ pkg:
 		--ownership recommended $(PKGDIR)/app.pkg
 	cp $(WHITEGATE)/.build/pkg/whitegated.pkg $(PKGDIR)/whitegated.pkg
 	cp pkg/resources/welcome.txt $(PKGDIR)/resources/
+	cp LICENSE $(PKGDIR)/resources/LICENSE.txt
 	sed 's/@WGVERSION@/$(WGVERSION)/' $(WHITEGATE)/pkg/whitegated-choice.js > $(PKGDIR)/choice.js
 	sed -e 's/@VERSION@/$(VERSION)/' -e 's/@WGVERSION@/$(WGVERSION)/' \
 		-e '/@CHOICE_JS@/{' -e 'r $(PKGDIR)/choice.js' -e 'd' -e '}' \

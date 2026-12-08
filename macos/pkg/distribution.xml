@@ -2,6 +2,7 @@
 <installer-gui-script minSpecVersion="2">
 	<title>Olaireky</title>
 	<welcome file="welcome.txt" mime-type="text/plain"/>
+	<license file="LICENSE.txt" mime-type="text/plain"/>
 	<options customize="never" require-scripts="true" hostArchitectures="x86_64,arm64"/>
 	<domains enable_localSystem="true" enable_anywhere="false" enable_currentUserHome="false"/>
 	<volume-check>

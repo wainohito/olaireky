@@ -96,7 +96,7 @@ whitegated に足すもの【案】:
 - パッケージを分ける: いまの WhiteGate Lite の .pkg は、アプリとデーモンが1つのパッケージ(`org.whitegate.WhiteGateLite.pkg`)になっている。これを「whitegated(デーモン、plist、whitegatectl)」と「WhiteGate Lite.app」の2つに分ける。Olaireky の .pkg は、デーモンのパッケージと Olaireky.app を含める。デーモンを入れるかどうかは、distribution.xml の JavaScript でパッケージの記録(receipt)の版を見て決める
 - 取り除くとき: whitegated は、WhiteGate Lite と Olaireky の両方が無くなったときだけ取り除く。いまの WhiteGate Lite の uninstall.sh は、無条件で whitegated と記録を消すので、直す必要がある。記録(traffic.sqlite)を消すかどうかも、同じ考え方にする
 - 制御の機能: whitegated は外からの受け付けの管理(pf)を持つが、初期値はオフで、Olaireky からは操作しない(§2.3 の非目標のまま)
-- ライセンス: whitegated(`macos/`)は GPL-3.0。Olaireky.app はソケットでつなぐ別のプログラムなので、ライセンスは別に決められる。同梱する .pkg には、whitegated のソースの場所を書く
+- ライセンス: whitegated(`macos/`)は GPL-3.0。Olaireky は MIT、ただし macOS 版(`macos/`)だけ GPL-3.0 とする(2026-12-08 決定)。.pkg はインストーラーで macOS 版のライセンスを示す。同梱する .pkg には、whitegated のソースの場所を書く
 
 ## 4. OSごとの収集方式
 
