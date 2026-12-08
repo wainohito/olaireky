@@ -7,6 +7,7 @@
 #include <QFile>
 #include <QJsonArray>
 #include <QJsonDocument>
+#include <QTimer>
 
 static const char *const SERVICE = "org.whitegate.Daemon1";
 static const char *const PATH = "/org/whitegate/Daemon1";
@@ -30,7 +31,17 @@ void Service::call(const QString &method, const QString &arg, std::function<void
 	if (!arg.isNull()) {
 		m << arg;
 	}
-	auto *w = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(m, 15000), this);
+	QDBusConnection bus = QDBusConnection::systemBus();
+	if (!bus.isConnected()) {
+		/* No system bus at all: no call would ever answer. */
+		QTimer::singleShot(0, this, [this] {
+			m_busy = false;
+			emit failed(problemOf("org.freedesktop.DBus.Error.Disconnected"),
+				QDBusConnection::systemBus().lastError().message());
+		});
+		return;
+	}
+	auto *w = new QDBusPendingCallWatcher(bus.asyncCall(m, 15000), this);
 	connect(w, &QDBusPendingCallWatcher::finished, this, [this, done, optional](QDBusPendingCallWatcher *w) {
 		w->deleteLater();
 		QDBusPendingReply<QString> r = *w;

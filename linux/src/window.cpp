@@ -10,9 +10,12 @@
 #include <QLabel>
 #include <QMenuBar>
 #include <QMessageBox>
+#include <QProcess>
+#include <QPushButton>
 #include <QScrollBar>
 #include <QSettings>
 #include <QStackedWidget>
+#include <QStandardPaths>
 #include <QStatusBar>
 #include <QStyle>
 #include <QTimer>
@@ -129,6 +132,11 @@ Window::Window() : m_service(new Service(this)) {
 		l->setTextInteractionFlags(Qt::TextSelectableByMouse);
 		pl->addWidget(l);
 	}
+	/* ZacOS 9 JA installs WhiteGate itself, from its own release. */
+	m_install = new QPushButton(T("Install WhiteGate…", "WhiteGate をインストール…"), problem);
+	m_install->setVisible(false);
+	connect(m_install, &QPushButton::clicked, this, &Window::installWhiteGate);
+	pl->addWidget(m_install, 0, Qt::AlignCenter);
 	pl->addStretch();
 	m_stack->addWidget(problem);
 	auto *loading = new QLabel(T("Reading the record…", "記録を読んでいます…"), m_stack);
@@ -314,7 +322,60 @@ void Window::showProblem(const QString &problem, const QString &detail) {
 			"止まっているかもしれません：sudo systemctl start whitegated"));
 	}
 	m_problemDetail->setText(detail);
+	const bool installable = (problem == "missing" || problem == "old") && !installer().isEmpty();
+	if (installable) {
+		m_problemText->setText(problem == "missing"
+			? T("Olaireky shows what WhiteGate records. Install WhiteGate to start recording.",
+				"Olaireky は WhiteGate が記録した通信を表示します。WhiteGate をインストールすると記録が始まります。")
+			: T("Update WhiteGate to 0.3 or later.", "WhiteGate を 0.3 以降に更新してください。"));
+	}
+	m_install->setText(problem == "old" ? T("Update WhiteGate…", "WhiteGate を更新…")
+		: T("Install WhiteGate…", "WhiteGate をインストール…"));
+	m_install->setVisible(installable);
 	m_stack->setCurrentIndex(2);
+	/* Asked once a run, when the window opens on it: not again after Later. */
+	if (installable && !m_offered) {
+		m_offered = true;
+		QTimer::singleShot(0, this, [this, problem] { offerWhiteGate(problem); });
+	}
+}
+
+QString Window::installer() {
+	return QStandardPaths::findExecutable("zacos9-update");
+}
+
+void Window::offerWhiteGate(const QString &problem) {
+	QMessageBox box(QMessageBox::Information, QApplication::applicationDisplayName(),
+		problem == "missing" ? T("Olaireky needs WhiteGate.", "Olaireky には WhiteGate が必要です。")
+			: T("WhiteGate is too old for Olaireky.", "WhiteGate が古く、Olaireky で使えません。"),
+		QMessageBox::NoButton, this);
+	box.setInformativeText(problem == "missing"
+		? T("Olaireky shows the traffic that WhiteGate's service (whitegated) records, so it has "
+			"nothing to show yet.\n\nWhiteGate is the firewall of ZacOS 9 JA. Once installed it "
+			"protects this computer right away: an app that connects for the first time asks you first.",
+			"Olaireky は、WhiteGate のサービス（whitegated）が記録した通信を表示します。"
+			"WhiteGate が入っていないので、まだ何も表示できません。\n\n"
+			"WhiteGate は ZacOS 9 JA のファイアウォールです。インストールするとすぐにこのコンピュータを守ります。"
+			"初めて通信するアプリがあると、先に確認します。")
+		: T("Olaireky needs WhiteGate 0.3 or later, which records the traffic.",
+			"Olaireky には、通信量を記録する WhiteGate 0.3 以降が必要です。"));
+	QPushButton *install = box.addButton(problem == "missing" ? T("Install WhiteGate…", "WhiteGate をインストール…")
+		: T("Update WhiteGate…", "WhiteGate を更新…"), QMessageBox::AcceptRole);
+	box.addButton(T("Later", "あとで"), QMessageBox::RejectRole);
+	box.setDefaultButton(install);
+	/* Wide enough that the explanation reads in a few lines. */
+	box.setStyleSheet("QLabel#qt_msgbox_informativelabel { min-width: 30em; }");
+	box.exec();
+	if (box.clickedButton() == install) {
+		installWhiteGate();
+	}
+}
+
+void Window::installWhiteGate() {
+	/* Software Update finds WhiteGate in the newest ZacOS 9 JA release,
+	 * checks it and installs it; the window keeps asking whitegated, so
+	 * the list appears once it runs. */
+	QProcess::startDetached(installer(), { "--whitegate" });
 }
 
 void Window::fill() {

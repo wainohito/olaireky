@@ -11,7 +11,8 @@ Rules-Requires-Root: no
 
 Package: olaireky
 Architecture: linux-any
-Depends: ${shlibs:Depends}, ${misc:Depends}, whitegate (>= 0.3.0~)
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: whitegate (>= 0.3.0~)
 Description: see which app sent and received how much, and with whom
  Olaireky shows, for the last hour, day, week or month, how much each
  program sent and received, and to which places (names where known), in a

@@ -10,6 +10,7 @@
 class QCheckBox;
 class QComboBox;
 class QLabel;
+class QPushButton;
 class QStackedWidget;
 class QTimer;
 class QTreeWidget;
@@ -28,6 +29,9 @@ private:
 	void refresh(bool now = false);
 	void display(const QJsonObject &status, const QJsonObject &totals, const QJsonObject &series);
 	void showProblem(const QString &problem, const QString &detail);
+	static QString installer();
+	void offerWhiteGate(const QString &problem);
+	void installWhiteGate();
 	void fill();
 	void addRow(const QJsonObject &o, bool rest);
 	void addParts(QTreeWidgetItem *row, const QJsonObject &o, bool rest);
@@ -46,6 +50,8 @@ private:
 	QTreeWidget *m_list;
 	QLabel *m_empty, *m_problemTitle, *m_problemText, *m_problemDetail;
 	QLabel *m_note, *m_service_label;
+	QPushButton *m_install;
+	bool m_offered = false;
 	QTimer *m_timer;
 	qint64 m_last = 0;
 	bool m_loaded = false;

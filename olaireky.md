@@ -100,7 +100,7 @@ whitegated に足すもの【案】:
 
 ### 3.2 Debian: 収集部は Linux 版の whitegated を使う(2026-12-08 決定・実装)
 
-Debian でも収集部を新しく作らず、WhiteGate(`../whitegate`、Linux 版)の常駐サービス whitegated に通信量の記録を足した(WhiteGate 0.3.0)。Olaireky の deb は `whitegate (>= 0.3.0)` に依存する。
+Debian でも収集部を新しく作らず、WhiteGate(`../whitegate`、Linux 版)の常駐サービス whitegated に通信量の記録を足した(WhiteGate 0.3.0)。Olaireky の deb は `whitegate (>= 0.3.0~)` に依存する。ただし Qt 版(ZacOS 9 など)は 0.1.2 から推奨(Recommends)にした。ZacOS 9 JA はアップデートで Olaireky を入れるので、WhiteGate を削除した人のアップデートが依存で失敗しないようにするため。WhiteGate が無いか古いときは、起動時に一度だけダイアログで勧め、ZacOS 9 JA なら `zacos9-update --whitegate` でインストールする(2026-12-08 決定)。
 
 - 量の取り方: conntrack(netfilter の接続追跡)。`nf_conntrack_acct=1` にして、10秒ごとに IPv4・IPv6 の接続表を読み、接続ごとの送受信バイトの差分を足す。接続の始まりと終わり(NEW・DESTROY)は libnetfilter\_conntrack のイベントで受ける
   - 接続は conntrack の ID ではなく元の向きの組(プロトコル、送信元、送信元ポート、宛先、宛先ポート)で見分ける。DESTROY のイベントは ID が変わることがあるため

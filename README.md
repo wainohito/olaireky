@@ -89,7 +89,10 @@ NextSpace-J（GNUstep）版は、同じ画面を NeXT の見た目で表示し�
 macOS のインストーラーは whitegated も一緒に入れます（通信は止めません）。Debian・NextSpace-J では、
 WhiteGate を「記録だけ」のモードにしておけば、通信を止めずに Olaireky だけを使えます。
 
-Olaireky は[リリース](https://github.com/wainohito/olaireky/releases/latest)から、
+ZacOS 9 JA では、1.18.58+ja1 から Olaireky が最初から入っています（アップデートでも入ります）。
+WhiteGate が入っていないときは、Olaireky を開くとインストールを勧めるので、そこから入れられます。
+
+ほかの OS では、Olaireky は[リリース](https://github.com/wainohito/olaireky/releases/latest)から、
 Linux で必要な WhiteGate は [WhiteGate のリリース](https://github.com/wainohito/whitegate/releases/latest)からダウンロードできます。
 
 | OS | Olaireky | WhiteGate |
@@ -101,7 +104,7 @@ Linux で必要な WhiteGate は [WhiteGate のリリース](https://github.com/
 
 ```sh
 # ZacOS 9・Debian 13（64 ビット）
-sudo apt install ./whitegate_0.3.0_amd64.deb ./olaireky_0.1.1_amd64.deb
+sudo apt install ./whitegate_0.3.0_amd64.deb ./olaireky_0.1.2_amd64.deb
 ```
 
 Mac の .pkg は Apple の開発者の署名がないので、最初は「開けません」と出ます。
@@ -118,6 +121,7 @@ Mac の .pkg は Apple の開発者の署名がないので、最初は「開け
 Debian・NextSpace-J では、先に WhiteGate 0.3.0 以降を入れておいてください
 （[WhiteGate](https://github.com/wainohito/whitegate) のリポジトリから作れます）。
 入っていない、または止まっているときは、Olaireky の画面にそう出ます。
+（Qt 版のパッケージは WhiteGate を「推奨」にしているので、WhiteGate なしでも入ります。）
 
 管理者でない人が開くと、自分が動かしたプログラムの分だけが見えます。
 

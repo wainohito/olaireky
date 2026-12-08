@@ -1,3 +1,16 @@
+olaireky (0.1.2) trixie; urgency=medium
+
+  * whitegate を依存から推奨（Recommends）にする。ZacOS 9 JA はアップデート
+    で Olaireky を入れるので、WhiteGate を削除したコンピュータでも
+    アップデートが失敗しないようにする。
+  * WhiteGate が入っていないか古いときは、開いたときに一度だけダイアログで
+    勧める。ZacOS 9 JA では、そこから zacos9-update --whitegate で入れる。
+    問題を示す画面にも、同じボタンを置く。
+  * システムのバス（D-Bus）につながらないとき、「記録を読んでいます…」の
+    ままにならず、whitegated とやりとりできないことを示す。
+
+ -- wainohito <340108597+wainohito@users.noreply.github.com>  Tue, 08 Dec 2026 20:00:00 +0900
+
 olaireky (0.1.1) trixie; urgency=medium
 
   * whitegate への依存を (>= 0.3.0~) にする（Debian 12 の 0.3.0~deb12u1 も
