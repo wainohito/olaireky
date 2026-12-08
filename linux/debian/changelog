@@ -1,0 +1,6 @@
+olaireky (0.1.0) trixie; urgency=medium
+
+  * 最初の版（Linux）：ZacOS 9 などの Qt のデスクトップ用の画面。記録は
+    WhiteGate 0.3.0 以降の whitegated が残し、Olaireky は D-Bus で読むだけ。
+
+ -- wainohito <340108597+wainohito@users.noreply.github.com>  Tue, 08 Dec 2026 16:30:00 +0900

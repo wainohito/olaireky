@@ -1,0 +1,8 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: olaireky
+Source: https://github.com/wainohito/olaireky
+
+Files: *
+Copyright: 2026 wainohito
+License: not-yet-chosen
+ All rights reserved for now; the license is still to be chosen.

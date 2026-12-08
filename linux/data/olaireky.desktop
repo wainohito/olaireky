@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Olaireky
+Name[ja]=Olaireky（往来歴）
+Comment=See which app sent and received how much, and with whom
+Comment[ja]=どのアプリが、どこと、どれだけ通信したかを見ます
+Exec=olaireky
+Icon=olaireky
+Terminal=false
+Categories=System;Network;Monitor;
+Keywords=network;traffic;bandwidth;data usage;
+Keywords[ja]=通信量;ネットワーク;データ量;通信;

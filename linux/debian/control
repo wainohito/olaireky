@@ -1,0 +1,22 @@
+Source: olaireky
+Section: net
+Priority: optional
+Maintainer: wainohito <340108597+wainohito@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13),
+               meson,
+               pkgconf,
+               qt6-base-dev
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: olaireky
+Architecture: linux-any
+Depends: ${shlibs:Depends}, ${misc:Depends}, whitegate (>= 0.3.0)
+Description: see which app sent and received how much, and with whom
+ Olaireky shows, for the last hour, day, week or month, how much each
+ program sent and received, and to which places (names where known), in a
+ compact list with bars and small graphs over time. It only reads the
+ record kept by whitegated, WhiteGate's service, on this computer; nothing
+ is sent anywhere and nothing is blocked.
+ .
+ This package is the Qt window (ZacOS 9 and other Qt desktops).
