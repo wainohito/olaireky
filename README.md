@@ -89,7 +89,23 @@ NextSpace-J（GNUstep）版は、同じ画面を NeXT の見た目で表示し�
 macOS のインストーラーは whitegated も一緒に入れます（通信は止めません）。Debian・NextSpace-J では、
 WhiteGate を「記録だけ」のモードにしておけば、通信を止めずに Olaireky だけを使えます。
 
-まだ配布用のパッケージは用意していないので、ソースから作ります。
+[リリース](https://github.com/wainohito/olaireky/releases/latest)からダウンロードできます。
+
+| OS | ファイル |
+|---|---|
+| macOS 14 以降 | `Olaireky-版.pkg`（whitegated も入っています） |
+| ZacOS 9・Debian 13（64 ビット） | `olaireky_版_amd64.deb` と `whitegate_0.3.0_amd64.deb` |
+| NextSpace-J（64 ビット） | `olaireky-gnustep_版_amd64.deb` と `whitegate_0.3.0_amd64.deb` |
+
+```sh
+# ZacOS 9・Debian 13
+sudo apt install ./whitegate_0.3.0_amd64.deb ./olaireky_0.1.0_amd64.deb
+```
+
+Mac の .pkg は Apple の開発者の署名がないので、最初は「開けません」と出ます。
+**システム設定 → プライバシーとセキュリティ** の「このまま開く」を押して、もう一度開いてください。
+
+ソースから作るときは：
 
 | OS | 場所 | 作り方 |
 |---|---|---|
