@@ -164,8 +164,9 @@ jobs:
               useradd --create-home builder
               chown -R builder:builder /build
               runuser -u builder -- dpkg-buildpackage -b -us -uc > /build/log 2>&1 || { tail -60 /build/log; exit 1; }
-              # Every warning fails.
-              if grep -E "(warning|error): " /build/log; then exit 1; fi
+              # Every compiler warning fails (not dpkg-shlibdeps notes, such as
+              # GNUstep-make linking libm on Debian 12).
+              if grep -E "^[^ ]+\.[mch]:[0-9]+:[0-9]+: (warning|error):" /build/log; then exit 1; fi
               cp /build/olaireky-gnustep_*.deb /out/
               for d in /out/*.deb; do dpkg-deb --info "$d" | sed -n "/Package:/,/Depends:/p"; dpkg-deb -c "$d" | grep -c Olaireky.app; done
             '
