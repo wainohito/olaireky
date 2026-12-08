@@ -54,6 +54,8 @@ static NSString *Str(id v)
     return T(@"(unknown program)", @"（不明なプログラム）");
   if ([n isEqual:@"(system)"])
     return T(@"(the system)", @"（OS）");
+  if ([n isEqual:@"(closed)"]) /* someone tried a port nothing listens on (WhiteGate's words) */
+    return T(@"Closed port", @"閉じたポートへの接続");
   if ([n isEqual:@"DNS lookups"])
     return T(@"Name lookups (DNS)", @"名前の問い合わせ（DNS）");
   return [n length] ? n : (Str(o[@"app"]) ?: @"?");

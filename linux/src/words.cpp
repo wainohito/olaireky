@@ -30,6 +30,10 @@ QString name(const QJsonObject &o) {
 	if (n == "(system)") {
 		return T("(the system)", "（OS）");
 	}
+	if (n == "(closed)") {
+		/* Someone tried a port nothing listens on (WhiteGate's words). */
+		return T("Closed port", "閉じたポートへの接続");
+	}
 	if (n == "DNS lookups") {
 		return T("Name lookups (DNS)", "名前の問い合わせ（DNS）");
 	}

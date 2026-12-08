@@ -519,9 +519,11 @@ static NSAttributedString *Arrows(long long rx, long long tx, NSFont *font)
     [out addObject:@{ @"kind" : @"line", @"key" : @"more",
                       @"text" : Japanese() ? [NSString stringWithFormat:@"…ほか %lld 件", count - (long long)[raw count]]
                                            : [NSString stringWithFormat:@"… and %lld more", count - (long long)[raw count]] }];
+  /* The ports, a row each (a line across the columns would be cut off at the first). */
   NSArray *ports = o[@"ports"];
   if (!rest && [ports count]) {
-    NSMutableArray *byPort = [NSMutableArray array];
+    [out addObject:@{ @"kind" : @"line", @"key" : @"ports", @"text" : T(@"By port:", @"ポート別：") }];
+    NSUInteger i = 0;
     for (NSDictionary *p in ports) {
       long long port = [Words num:p[@"port"]];
       NSString *proto = p[@"proto"] ?: @"?";
@@ -529,10 +531,10 @@ static NSAttributedString *Arrows(long long rx, long long tx, NSFont *font)
       NSString *dir = [p[@"dir"] isEqual:@"in"] ? T(@" (incoming)", @"（受け付け）") : @"";
       NSString *what = port == 0 ? [[proto uppercaseString] stringByAppendingString:T(@" (no fixed other end)", @"（相手を決めない通信）")]
                                  : [NSString stringWithFormat:@"%lld/%@%@%@", port, proto, use ? [@" " stringByAppendingString:use] : @"", dir];
-      [byPort addObject:[NSString stringWithFormat:@"%@ %@", what, [Words percent:[Words total:p] of:t]]];
+      [out addObject:@{ @"kind" : @"part", @"o" : p, @"scale" : @(MAX(1, t)), @"thin" : @YES, @"text" : what,
+                        @"percent" : [Words percent:[Words total:p] of:t],
+                        @"key" : [NSString stringWithFormat:@"%@/port%lu", [self keyOf:o], (unsigned long)i++] }];
     }
-    [out addObject:@{ @"kind" : @"line", @"key" : @"ports",
-                      @"text" : [T(@"By port: ", @"ポート別：") stringByAppendingString:[byPort componentsJoinedByString:@" · "]] }];
   }
   return out;
 }
@@ -559,7 +561,8 @@ static NSAttributedString *Arrows(long long rx, long long tx, NSFont *font)
   NSDictionary *o = item[@"o"];
   BOOL line = [item[@"kind"] isEqual:@"line"];
   if ([c isEqual:@"name"])
-    return @{ @"text" : item[@"text"] ?: @"", @"image" : item[@"image"] ?: [NSNull null], @"dim" : @(line), @"noicon" : @(line) };
+    return @{ @"text" : item[@"text"] ?: @"", @"image" : item[@"image"] ?: [NSNull null], @"dim" : @(line || [item[@"dim"] boolValue]),
+              @"noicon" : @(line) };
   if (line)
     return nil;
   if ([c isEqual:@"bar"])
