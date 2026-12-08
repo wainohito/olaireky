@@ -10,6 +10,8 @@
 	<string>Olaireky</string>
 	<key>CFBundleExecutable</key>
 	<string>Olaireky</string>
+	<key>CFBundleIconFile</key>
+	<string>Olaireky</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>

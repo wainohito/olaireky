@@ -30,6 +30,7 @@ app:
 	rm -rf "$(APP)"
 	mkdir -p "$(APP)/Contents/MacOS" "$(APP)/Contents/Resources"
 	cp $(BUILD)/Olaireky "$(APP)/Contents/MacOS/Olaireky"
+	cp icon/Olaireky.icns "$(APP)/Contents/Resources/Olaireky.icns"
 	cp data/Olaireky-Info.plist "$(APP)/Contents/Info.plist"
 	codesign --force --sign - "$(APP)"
 

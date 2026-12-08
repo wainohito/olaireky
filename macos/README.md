@@ -1,5 +1,7 @@
 # Olaireky for macOS
 
+<img src="icon/preview-mac.png" width="128" alt="Olaireky のアイコン：開いた台帳に、受信と送信のバーと推移のグラフ">
+
 どのアプリが、どこと、どれだけ通信したかを、1 時間〜30 日の期間で見る画面です（仕様は [../olaireky.md](../olaireky.md)）。
 
 記録は WhiteGate Lite のサービス **whitegated** が行います（§3.1）。Olaireky.app は見るときだけ起動し、
@@ -45,3 +47,9 @@ cd - && make run
 - 下に whitegated の版と、whitegated 自身の負荷（CPU、メモリ）。
 
 起動時の引数で選べる（UserDefaults）：`open Olaireky.app --args -span 1h -by remote -inside YES`。
+
+## アイコン
+
+開いた台帳。左のページに受信（青）と送信（橙）のバーを大きい順に、右のページに推移の柱、綴じ目にしおり。
+WhiteGate Lite と同じ紺の角丸の地にのせている。`cd icon && swift make-icon.swift && iconutil -c icns Olaireky.iconset`
+で描き直す（線と塗りだけで描いているので、フォントは使っていない）。
