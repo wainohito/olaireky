@@ -1,0 +1,265 @@
+name: Build
+
+# Builds every package of Olaireky in a clean system, fails on any compiler
+# warning, and on a version tag (v0.1.1 ...) attaches the packages to that
+# tag's release:
+#   - olaireky        the Qt window (Debian 13 amd64/i386/arm64, Debian 12 i386)
+#   - olaireky-gnustep the GNUstep Olaireky.app, against NEXTSPACE-J's own
+#                     GNUstep from its apt repository (the systems it has)
+#   - Olaireky-*.pkg  the macOS installer, with whitegated built from
+#                     WhiteGate's source at WHITEGATE_REF
+# The same layout as WhiteGate's ci.yml.
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The WhiteGate whose whitegated goes into the macOS installer.
+  WHITEGATE_REF: main
+
+jobs:
+  qt:
+    name: Qt · ${{ matrix.system }} ${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - system: Debian 13
+            arch: amd64
+            image: debian:13-slim
+            platform: linux/amd64
+            runner: ubuntu-24.04
+          - system: Debian 13
+            arch: i386
+            image: i386/debian:13-slim
+            platform: linux/386
+            runner: ubuntu-24.04
+          # On an Arm runner: no emulation.
+          - system: Debian 13
+            arch: arm64
+            image: debian:13-slim
+            platform: linux/arm64
+            runner: ubuntu-24.04-arm
+          # As WhiteGate: "~deb12u1", so Debian 13's package counts as newer.
+          - system: Debian 12
+            arch: i386
+            image: i386/debian:12-slim
+            platform: linux/386
+            runner: ubuntu-24.04
+            suffix: "~deb12u1"
+    steps:
+      # Checked out on the runner, built with `docker run`: the actions'
+      # Node can't run inside a 32-bit container.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build and check warnings
+        run: |
+          docker run --rm --platform "${{ matrix.platform }}" \
+            -v "$PWD:/src:ro" -v "$RUNNER_TEMP/out:/out" \
+            -e DEBIAN_FRONTEND=noninteractive -e SUFFIX="${{ matrix.suffix }}" \
+            "${{ matrix.image }}" sh -euc '
+              apt-get update
+              apt-get install -y --no-install-recommends \
+                build-essential debhelper devscripts fakeroot ca-certificates
+              mkdir -p /build/olaireky
+              cp -a /src/linux/. /build/olaireky/
+              cd /build/olaireky
+              if [ -n "$SUFFIX" ]; then
+                sed -i "1s/^olaireky (\([^)]*\))/olaireky (\1$SUFFIX)/" debian/changelog
+                head -1 debian/changelog
+              fi
+              apt-get build-dep -y --no-install-recommends ./
+
+              # Every warning fails, with the flags the package is built with.
+              eval "$(dpkg-buildflags --export=sh)"
+              meson setup /build/check -Dwerror=true
+              meson compile -C /build/check
+
+              useradd --create-home builder
+              chown -R builder:builder /build
+              runuser -u builder -- dpkg-buildpackage -b -us -uc -j"$(nproc)"
+              cp /build/olaireky_*.deb /out/
+              for d in /out/*.deb; do dpkg-deb --info "$d" | sed -n "/Package:/,/Depends:/p"; done
+            '
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: olaireky-${{ matrix.arch }}${{ matrix.suffix }}
+          path: ${{ runner.temp }}/out/olaireky_*.deb
+          if-no-files-found: error
+          retention-days: 14
+
+  gnustep:
+    name: GNUstep · NEXTSPACE-J ${{ matrix.system }} ${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # The systems NEXTSPACE-J's apt repository has.
+        include:
+          - system: Debian 13
+            arch: amd64
+            image: debian:13-slim
+            platform: linux/amd64
+            runner: ubuntu-24.04
+          - system: Debian 13
+            arch: arm64
+            image: debian:13-slim
+            platform: linux/arm64
+            runner: ubuntu-24.04-arm
+          - system: Debian 12
+            arch: i386
+            image: i386/debian:12-slim
+            platform: linux/386
+            runner: ubuntu-24.04
+            suffix: "~deb12u1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build and check warnings
+        run: |
+          docker run --rm --platform "${{ matrix.platform }}" \
+            -v "$PWD:/src:ro" -v "$RUNNER_TEMP/out:/out" \
+            -e DEBIAN_FRONTEND=noninteractive -e SUFFIX="${{ matrix.suffix }}" \
+            "${{ matrix.image }}" sh -euc '
+              apt-get update
+              apt-get install -y --no-install-recommends \
+                build-essential debhelper devscripts fakeroot ca-certificates curl gpg
+              # NEXTSPACE-J (its own GNUstep in /Developer and /usr/NextSpace).
+              curl -fsSL https://wainohito.github.io/nextspace-j-apt/nextspace-j-archive-key.asc \
+                | gpg --dearmor -o /usr/share/keyrings/nextspace-j-archive-keyring.gpg
+              gpg --show-keys --with-colons /usr/share/keyrings/nextspace-j-archive-keyring.gpg \
+                | grep -q "^fpr:*36EB10F693EF98C9DEB4C1E557D700E6A05D8FAF:"
+              . /etc/os-release
+              printf "Types: deb\nURIs: https://wainohito.github.io/nextspace-j-apt/\nSuites: %s\nComponents: main\nSigned-By: /usr/share/keyrings/nextspace-j-archive-keyring.gpg\n" \
+                "$VERSION_CODENAME" > /etc/apt/sources.list.d/nextspace-j.sources
+              apt-get update
+              mkdir -p /build/olaireky-gnustep
+              cp -a /src/gnustep/. /build/olaireky-gnustep/
+              cd /build/olaireky-gnustep
+              if [ -n "$SUFFIX" ]; then
+                sed -i "1s/^olaireky-gnustep (\([^)]*\))/olaireky-gnustep (\1$SUFFIX)/" debian/changelog
+                head -1 debian/changelog
+              fi
+              apt-get build-dep -y --no-install-recommends ./
+
+              useradd --create-home builder
+              chown -R builder:builder /build
+              runuser -u builder -- dpkg-buildpackage -b -us -uc > /build/log 2>&1 || { tail -60 /build/log; exit 1; }
+              # Every warning fails.
+              if grep -E "(warning|error): " /build/log; then exit 1; fi
+              cp /build/olaireky-gnustep_*.deb /out/
+              for d in /out/*.deb; do dpkg-deb --info "$d" | sed -n "/Package:/,/Depends:/p"; dpkg-deb -c "$d" | grep -c Olaireky.app; done
+            '
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: olaireky-gnustep-${{ matrix.arch }}${{ matrix.suffix }}
+          path: ${{ runner.temp }}/out/olaireky-gnustep_*.deb
+          if-no-files-found: error
+          retention-days: 14
+
+  macos:
+    name: macOS
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: wainohito/whitegate
+          ref: ${{ env.WHITEGATE_REF }}
+          path: whitegate
+          persist-credentials: false
+
+      - name: Installer
+        working-directory: macos
+        run: |
+          swift --version
+          make pkg WHITEGATE="$GITHUB_WORKSPACE/whitegate/macos"
+          pkgutil --payload-files .build/pkg/app.pkg | grep -v '/\._' | grep -v '\.app/.*/'
+          pkgutil --payload-files .build/pkg/whitegated.pkg | grep -v '/\._'
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: olaireky-macos
+          path: macos/.build/pkg/Olaireky-*.pkg
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    needs: [qt, gnustep, macos]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The tag and every place that names the version must agree.
+      - name: Check the version
+        id: version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          qt=$(sed -n "s/^ *version: '\([^']*\)'.*/\1/p" linux/meson.build | head -1)
+          qtdeb=$(sed -n '1s/^olaireky (\([^)]*\)).*/\1/p' linux/debian/changelog)
+          gs=$(sed -n 's/^VERSION = //p' gnustep/GNUmakefile)
+          gsdeb=$(sed -n '1s/^olaireky-gnustep (\([^)]*\)).*/\1/p' gnustep/debian/changelog)
+          gsplist=$(sed -n 's/.*ApplicationRelease = "\(.*\)";/\1/p' gnustep/OlairekyInfo.plist)
+          mac=$(sed -n '/CFBundleShortVersionString/{n;s/.*<string>\(.*\)<\/string>.*/\1/p;}' macos/data/Olaireky-Info.plist)
+          echo "tag=$tag qt=$qt qtdeb=$qtdeb gs=$gs gsdeb=$gsdeb gsplist=$gsplist mac=$mac"
+          for v in "$qt" "$qtdeb" "$gs" "$gsdeb" "$gsplist" "$mac"; do
+            if [ "$v" != "$tag" ]; then
+              echo "::error::The tag and linux/, gnustep/, macos/ name different versions"
+              exit 1
+            fi
+          done
+          echo "version=$tag" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: olaireky-*
+          merge-multiple: true
+          path: packages
+
+      - name: Checksums
+        run: |
+          cd packages
+          sha256sum olaireky_*.deb olaireky-gnustep_*.deb Olaireky-*.pkg > SHA256SUMS
+          cat SHA256SUMS
+
+      # Adds the packages to the tag's release, making it if there isn't one.
+      # Its text is left as it is: written by hand.
+      - uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Olaireky ${{ steps.version.outputs.version }}
+          files: |
+            packages/olaireky_*.deb
+            packages/olaireky-gnustep_*.deb
+            packages/Olaireky-*.pkg
+            packages/SHA256SUMS
