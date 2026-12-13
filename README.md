@@ -101,7 +101,7 @@ Linux で必要な WhiteGate は [WhiteGate のリリース](https://github.com/
 | ZacOS 9・Debian 13 | `olaireky_版_amd64.deb`（i386・arm64 もあります） | `whitegate_0.3.0_amd64.deb` など |
 | Debian 12（i386） | `olaireky_版.deb12u1_i386.deb` | `whitegate_0.3.0.deb12u1_i386.deb` |
 | NextSpace-J | `olaireky-gnustep_版_amd64.deb`（arm64、Debian 12 の i386 もあります） | `whitegate_0.3.0_amd64.deb` など |
-| Gershwin（NextBSD） | `olaireky-版-nextbsd.pkg` | `whitegate-0.3.0.pkg`（[入れ方](https://github.com/wainohito/whitegate/blob/bsd/bsd/README.md)） |
+| Gershwin（NextBSD） | `olaireky-版-gershwin.pkg` | `whitegate-0.3.0-gershwin.pkg`（[入れ方](https://github.com/wainohito/whitegate/blob/bsd/bsd/README.md)） |
 
 ```sh
 # ZacOS 9・Debian 13（64 ビット）
@@ -110,7 +110,7 @@ sudo apt install ./whitegate_0.3.0_amd64.deb ./olaireky_0.1.2_amd64.deb
 
 ```sh
 # Gershwin（NextBSD）
-sudo pkg add whitegate-0.3.0.pkg olaireky-0.1.2-nextbsd.pkg
+sudo pkg add whitegate-0.3.0-gershwin.pkg olaireky-0.1.2-gershwin.pkg
 ```
 
 Mac の .pkg は Apple の開発者の署名がないので、最初は「開けません」と出ます。
@@ -123,7 +123,7 @@ Mac の .pkg は Apple の開発者の署名がないので、最初は「開け
 | macOS 14 以降 | [`macos/`](macos/) | [macos/README.md](macos/README.md)。`make pkg` で whitegated も入ったインストーラーができます |
 | Debian 13・ZacOS 9 | [`linux/`](linux/) | Qt 6 版。`cd linux && dpkg-buildpackage -us -uc -b` で `olaireky` パッケージ |
 | NextSpace-J | [`gnustep/`](gnustep/) | GNUstep 版。`cd gnustep && dpkg-buildpackage -us -uc -b` で `olaireky-gnustep` パッケージ |
-| Gershwin（NextBSD） | [`gnustep/`](gnustep/) | 同じ GNUstep 版。`sh gnustep/package-nextbsd.sh` で `olaireky-版-nextbsd.pkg` |
+| Gershwin（NextBSD） | [`gnustep/`](gnustep/) | 同じ GNUstep 版。`sh gnustep/package-nextbsd.sh` で `olaireky-版-gershwin.pkg` |
 
 Debian・NextSpace-J では、先に WhiteGate 0.3.0 以降を入れておいてください
 （[WhiteGate](https://github.com/wainohito/whitegate) のリポジトリから作れます）。
