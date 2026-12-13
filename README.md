@@ -101,7 +101,7 @@ Linux で必要な WhiteGate は [WhiteGate のリリース](https://github.com/
 | ZacOS 9・Debian 13 | `olaireky_版_amd64.deb`（i386・arm64 もあります） | `whitegate_0.3.0_amd64.deb` など |
 | Debian 12（i386） | `olaireky_版.deb12u1_i386.deb` | `whitegate_0.3.0.deb12u1_i386.deb` |
 | NextSpace-J | `olaireky-gnustep_版_amd64.deb`（arm64、Debian 12 の i386 もあります） | `whitegate_0.3.0_amd64.deb` など |
-| Gershwin（NextBSD） | `olaireky-版-gershwin.pkg` | `whitegate-0.3.0-gershwin.pkg`（[入れ方](https://github.com/wainohito/whitegate/blob/bsd/bsd/README.md)） |
+| Gershwin（NextBSD） | `olaireky-版-gershwin.pkg` | `whitegate-0.3.0-gershwin.pkg`（[入れ方](https://github.com/wainohito/whitegate/blob/gershwin/bsd/README.md)） |
 
 ```sh
 # ZacOS 9・Debian 13（64 ビット）
