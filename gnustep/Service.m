@@ -37,9 +37,11 @@ static NSDictionary *Call(GDBusConnection *bus, const char *method, NSString *ar
     gchar *remote = err ? g_dbus_error_get_remote_error(err) : NULL;
     BOOL gone = !remote || strstr(remote, "ServiceUnknown") || strstr(remote, "NameHasNoOwner") ||
                 strstr(remote, "NoReply");
-    /* Where Debian's package puts it, and the NextBSD version (/Local). */
+    /* Where Debian's package puts it, and the NextBSD version (its
+     * package, or built and installed by hand into /Local). */
     NSFileManager *fm = [NSFileManager defaultManager];
     BOOL installed = [fm fileExistsAtPath:@"/usr/libexec/whitegate/whitegated"] ||
+                     [fm fileExistsAtPath:@"/usr/local/libexec/whitegate/whitegated"] ||
                      [fm fileExistsAtPath:@"/Local/Library/WhiteGate/whitegated"];
     *problem = !installed ? @"missing" : gone ? @"stopped" : @"error";
     *detail = err ? [NSString stringWithUTF8String:err->message] : @"";
