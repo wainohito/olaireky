@@ -1,6 +1,7 @@
 #!/bin/sh
 # Builds the NextBSD (Gershwin) package of Olaireky's GNUstep window:
-# olaireky-VERSION.pkg.
+# olaireky-VERSION-nextbsd.pkg (a name apart from the Mac's Olaireky-VERSION.pkg,
+# which GitHub's releases take for the same).
 #
 #   sh gnustep/package-nextbsd.sh [output directory]   (on NextBSD, from the repository)
 #
@@ -71,4 +72,5 @@ mkdir -p "$OUT"
 # package's: pkg is not to look for them.
 pkg -o SHLIB_REQUIRE_IGNORE_GLOB='libgnustep-*,libobjc.so*,libBlocksRuntime.so*' \
   create -M $WORK/+MANIFEST -r $STAGE -p $WORK/plist -o "$OUT"
-echo "$OUT/olaireky-$VERSION.pkg"
+mv "$OUT/olaireky-$VERSION.pkg" "$OUT/olaireky-$VERSION-nextbsd.pkg"
+echo "$OUT/olaireky-$VERSION-nextbsd.pkg"
