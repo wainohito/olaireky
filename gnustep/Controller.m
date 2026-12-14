@@ -349,7 +349,13 @@ static NSAttributedString *Arrows(long long rx, long long tx, NSFont *font)
     NSString *title, *text;
     if ([problem isEqual:@"missing"]) {
       title = T(@"The service that records the traffic (whitegated) isn't installed.", @"通信量を記録するサービス（whitegated）が入っていません。");
+#if defined(__FreeBSD__)
+      /* Gershwin on NextBSD: WhiteGate's package, or Build's catalog. */
+      text = T(@"Install WhiteGate 0.3 or later: choose WhiteGate in Build's catalog, or install its package (whitegate-…-gershwin.pkg from WhiteGate's releases page).",
+               @"WhiteGate 0.3 以降を入れてください：Build のカタログで WhiteGate を選ぶか、パッケージ（WhiteGate のリリースページの whitegate-…-gershwin.pkg）を入れます。");
+#else
       text = T(@"Install WhiteGate 0.3 or later: sudo apt install whitegate", @"WhiteGate 0.3 以降を入れてください：sudo apt install whitegate");
+#endif
     } else if ([problem isEqual:@"old"]) {
       title = T(@"The service installed (whitegated) doesn't record the traffic.", @"入っているサービス（whitegated）は、通信量を記録しない古い版です。");
       text = T(@"Update WhiteGate to 0.3 or later.", @"WhiteGate を 0.3 以降に更新してください。");
@@ -358,7 +364,12 @@ static NSAttributedString *Arrows(long long rx, long long tx, NSFont *font)
       text = T(@"Its version may not suit this Olaireky: update WhiteGate.", @"この Olaireky と版が合っていないかもしれません。WhiteGate を更新してください。");
     } else {
       title = T(@"Cannot reach the service that records the traffic (whitegated).", @"通信量を記録するサービス（whitegated）とやりとりできません。");
+#if defined(__FreeBSD__)
+      text = T(@"It may be stopped: sudo launchctl load /Local/Library/LaunchDaemons/org.whitegate.daemon.plist",
+               @"止まっているかもしれません：sudo launchctl load /Local/Library/LaunchDaemons/org.whitegate.daemon.plist");
+#else
       text = T(@"It may be stopped: sudo systemctl start whitegated", @"止まっているかもしれません：sudo systemctl start whitegated");
+#endif
     }
     [self showMessage:[NSString stringWithFormat:@"%@\n\n%@\n\n%@", title, text, a[@"detail"] ?: @""]];
     [serviceLabel setStringValue:@""];
